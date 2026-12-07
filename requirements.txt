@@ -1,0 +1,9 @@
+pydantic>=2.7
+instructor>=1.7
+openai>=1.40
+anthropic>=0.40
+python-dotenv>=1.0
+datasets>=2.20
+pandas>=2.2
+matplotlib>=3.8
+seaborn>=0.13
