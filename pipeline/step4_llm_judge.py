@@ -21,7 +21,7 @@ from pydantic import BaseModel, Field
 
 from pipeline import config
 from pipeline.schemas import LabelRecord
-from pipeline.utils import get_client, now, raw_text, read_jsonl, write_jsonl
+from pipeline.utils import model_kwargs, get_client, now, raw_text, read_jsonl, write_jsonl
 from prompts.judge_prompts import JUDGE_PROMPTS
 
 
@@ -42,6 +42,7 @@ class JudgeOutput(BaseModel):
 def judge_one(client, version: str, item: dict) -> tuple[JudgeOutput, str]:
     tmpl = JUDGE_PROMPTS[version]
     out, completion = client.chat.completions.create_with_completion(
+        **model_kwargs(config.JUDGE_MODEL),
         response_model=JudgeOutput,
         messages=[
             {"role": "system", "content": tmpl["system"]},

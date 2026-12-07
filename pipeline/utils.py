@@ -54,6 +54,11 @@ def get_client(model: str) -> instructor.Instructor:
     return instructor.from_provider(model)
 
 
+def model_kwargs(model: str) -> dict:
+    """OpenAI-compatible endpoints need the model name on every call; Instructor provider strings bind it already."""
+    return {"model": model} if os.getenv("LLM_BASE_URL") else {}
+
+
 def raw_text(completion) -> str:
     """Best-effort dump of the provider's raw response for the Step 1 log."""
     try:

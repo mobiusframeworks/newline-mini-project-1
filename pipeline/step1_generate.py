@@ -15,7 +15,7 @@ import time
 
 from pipeline import config
 from pipeline.schemas import GeneratedQA
-from pipeline.utils import append_jsonl, get_client, now, raw_text
+from pipeline.utils import model_kwargs, append_jsonl, get_client, now, raw_text
 from prompts.generator_prompts import CATEGORY_LABELS, GENERATOR_PROMPTS
 
 
@@ -44,6 +44,7 @@ def generate_one(client, prompt_version: str, spec: dict) -> tuple[GeneratedQA, 
         difficulty=spec["difficulty"],
     )
     item, completion = client.chat.completions.create_with_completion(
+        **model_kwargs(config.GENERATOR_MODEL),
         response_model=GeneratedQA,
         messages=[
             {"role": "system", "content": tmpl["system"]},
