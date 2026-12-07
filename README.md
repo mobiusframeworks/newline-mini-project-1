@@ -16,8 +16,8 @@ cp .env.example .env    # then fill in your provider details (never commit .env)
 | 0. Study benchmark | `python -m pipeline.step0_explore_benchmark` | `data/benchmark_distribution.json` |
 | 1. Generate | `python -m pipeline.step1_generate --run baseline --prompt v1_baseline` | `data/baseline/step1_generated.jsonl` |
 | 2. Quality gate | `python -m pipeline.step2_quality_gate --run baseline` | `data/baseline/step2_report.json`, `step2_passed.jsonl`, `step2_gate_log.jsonl` |
-| 3. Human labels | _coming_ | |
-| 4. LLM judge | _coming_ | |
+| 3. Human labels (you!) | `python -m pipeline.step3_human_label --run baseline --limit 20` | `data/baseline/step3_human_labels.jsonl` |
+| 4. LLM judge | `python -m pipeline.step4_llm_judge --run baseline --judge j1_baseline` | `data/baseline/step4_judge_j1_baseline.jsonl` |
 | 5. Analysis | _coming_ | |
 | 6. Iterate | _coming_ | |
 
