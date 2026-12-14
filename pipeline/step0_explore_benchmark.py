@@ -8,14 +8,15 @@ Usage:
     python -m pipeline.step0_explore_benchmark
 """
 
-from datasets import load_dataset
+from datasets import concatenate_datasets, load_dataset
 
 from pipeline import config
 from pipeline.utils import write_json
 
 
 def main() -> None:
-    ds = load_dataset(config.BENCHMARK_DATASET, split="train")
+    splits = load_dataset(config.BENCHMARK_DATASET)
+    ds = concatenate_datasets(list(splits.values()))  # train + eval = the full 5,000
     df = ds.to_pandas()
     print(f"Rows: {len(df)}\nColumns: {list(df.columns)}\n")
 

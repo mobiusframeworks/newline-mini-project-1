@@ -1,0 +1,152 @@
+{
+  "good": [
+    {
+      "question": "My ceiling light fixture is flickering intermittently. How do I fix this?",
+      "answer": "Before you start, here are some useful things to know: A loose bulb or loose wire nut connection causes the vast majority of flickering light fixtures.\n\nNow, gather replacement bulb, voltage tester, stable ladder, wire nuts, and screwdriver set and follow these steps:\n\n1. Turn off the light and check that the bulb is screwed in firmly — a loose bulb is the most common cause of flickering\n2. Replace the bulb with a known working one to rule out a faulty bulb\n3. If flickering continues, turn off the breaker and verify power is off with a voltage tester\n4. Set up a stable ladder and remove the fixture mounting screws to lower the fixture canopy\n5. Check the wire nut connections — disconnect each one, re-twist the bare wire ends together tightly, and apply a new wire nut\n6. Remount the fixture, restore power, and monitor for continued flickering\n\nSafety note: Turn off the circuit breaker before accessing fixture wiring. Use a stable ladder on a flat surface — never stand on the top step.",
+      "equipment_problem": "Ceiling light fixture flickering intermittently",
+      "tools_required": [
+        "replacement bulb",
+        "voltage tester",
+        "stable ladder",
+        "wire nuts",
+        "screwdriver set"
+      ],
+      "steps": [
+        "Turn off the light and check that the bulb is screwed in firmly — a loose bulb is the most common cause of flickering",
+        "Replace the bulb with a known working one to rule out a faulty bulb",
+        "If flickering continues, turn off the breaker and verify power is off with a voltage tester",
+        "Set up a stable ladder and remove the fixture mounting screws to lower the fixture canopy",
+        "Check the wire nut connections — disconnect each one, re-twist the bare wire ends together tightly, and apply a new wire nut",
+        "Remount the fixture, restore power, and monitor for continued flickering"
+      ],
+      "safety_info": "Turn off the circuit breaker before accessing fixture wiring. Use a stable ladder on a flat surface — never stand on the top step.",
+      "tips": [
+        "A loose bulb or loose wire nut connection causes the vast majority of flickering light fixtures"
+      ]
+    },
+    {
+      "question": "What causes an oven light burned out and needs replacement and how do I fix it?",
+      "answer": "You can handle this repair at home. Grab replacement 40W appliance bulb, dry cloth, and oven mitt and follow these steps:\n\n1. Turn off the oven and let it cool completely\n2. Locate the light bulb cover inside the oven — it is usually a glass dome on the rear or side wall\n3. Turn the glass cover counterclockwise to remove it — use a dry cloth for grip if it is stuck\n4. After that, unscrew the old bulb and replace it with a new 40-watt appliance-rated bulb\n5. Screw the glass cover back on by turning clockwise until snug\n6. Turn on the oven to verify the new light works when the door is opened\n\nA few things to keep in mind: Make sure the oven is completely cool before replacing the bulb. Use only appliance-rated bulbs — standard bulbs can shatter at oven temperatures. If the light still does not work with a new bulb, the socket or switch may need replacement.",
+      "equipment_problem": "Oven light burned out and needs replacement",
+      "tools_required": [
+        "replacement 40W appliance bulb",
+        "dry cloth",
+        "oven mitt"
+      ],
+      "steps": [
+        "Turn off the oven and let it cool completely",
+        "Locate the light bulb cover inside the oven — it is usually a glass dome on the rear or side wall",
+        "Turn the glass cover counterclockwise to remove it — use a dry cloth for grip if it is stuck",
+        "After that, unscrew the old bulb and replace it with a new 40-watt appliance-rated bulb",
+        "Screw the glass cover back on by turning clockwise until snug",
+        "Turn on the oven to verify the new light works when the door is opened"
+      ],
+      "safety_info": "Make sure the oven is completely cool before replacing the bulb. Use only appliance-rated bulbs — standard bulbs can shatter at oven temperatures.",
+      "tips": [
+        "If the light still does not work with a new bulb, the socket or switch may need replacement"
+      ]
+    },
+    {
+      "question": "The caulk around my bathtub is moldy and peeling. Can I fix this without calling a professional?",
+      "answer": "Tools: utility knife, caulk gun, 100% silicone caulk, rubbing alcohol, painter's tape, and clean cloth\n\n1. Cut along both edges of the old caulk with a utility knife and peel it away in strips\n2. Clean the joint thoroughly with rubbing alcohol or a mildew remover to kill mold and remove residue\n3. Let the area dry completely — wait at least 2 hours for full drying\n4. Next, apply painter's tape along both sides of the joint for clean, straight lines\n5. Apply a continuous bead of 100% silicone caulk along the joint using a caulk gun\n6. Smooth the bead with a wet finger or caulk smoothing tool, remove the tape immediately, and allow 24 hours to cure\n\nSafety warning: Ensure adequate ventilation when using rubbing alcohol or mildew cleaners in an enclosed bathroom. Open a window or run the exhaust fan.\n\nAdditional advice: Remove the painter's tape immediately after smoothing — if you wait until the caulk sets, the tape will tear the caulk edge.",
+      "equipment_problem": "Caulk around bathtub is moldy and peeling",
+      "tools_required": [
+        "utility knife",
+        "caulk gun",
+        "100% silicone caulk",
+        "rubbing alcohol",
+        "painter's tape",
+        "clean cloth"
+      ],
+      "steps": [
+        "Cut along both edges of the old caulk with a utility knife and peel it away in strips",
+        "Clean the joint thoroughly with rubbing alcohol or a mildew remover to kill mold and remove residue",
+        "Let the area dry completely — wait at least 2 hours for full drying",
+        "Next, apply painter's tape along both sides of the joint for clean, straight lines",
+        "Apply a continuous bead of 100% silicone caulk along the joint using a caulk gun",
+        "Smooth the bead with a wet finger or caulk smoothing tool, remove the tape immediately, and allow 24 hours to cure"
+      ],
+      "safety_info": "Ensure adequate ventilation when using rubbing alcohol or mildew cleaners in an enclosed bathroom. Open a window or run the exhaust fan.",
+      "tips": [
+        "Remove the painter's tape immediately after smoothing — if you wait until the caulk sets, the tape will tear the caulk edge"
+      ]
+    },
+    {
+      "question": "My kitchen sink is draining very slowly. Is this a DIY repair or do I need a professional?",
+      "answer": "This is usually a straightforward fix. You will need baking soda, white vinegar, kettle, and drain snake.\n\nFollow these steps to resolve it:\n1. Remove the sink stopper or strainer from the drain opening\n2. Now, pour half a cup of baking soda followed by half a cup of white vinegar down the drain\n3. Let the mixture fizz and work for 15 minutes to break down grease and buildup\n4. Flush with a full kettle of boiling water poured slowly down the drain\n5. If the drain is still slow, insert a drain snake into the drain opening\n\nImportant: Use caution when pouring boiling water — pour slowly to avoid splashing. Do not use boiling water if you have PVC drain pipes, as extreme heat can soften them.\n\nOne more thing — Baking soda and vinegar is the safest first-line treatment for slow drains before resorting to chemical cleaners.",
+      "equipment_problem": "Kitchen sink draining very slowly",
+      "tools_required": [
+        "baking soda",
+        "white vinegar",
+        "kettle",
+        "drain snake"
+      ],
+      "steps": [
+        "Remove the sink stopper or strainer from the drain opening",
+        "Now, pour half a cup of baking soda followed by half a cup of white vinegar down the drain",
+        "Let the mixture fizz and work for 15 minutes to break down grease and buildup",
+        "Flush with a full kettle of boiling water poured slowly down the drain",
+        "If the drain is still slow, insert a drain snake into the drain opening"
+      ],
+      "safety_info": "Use caution when pouring boiling water — pour slowly to avoid splashing. Do not use boiling water if you have PVC drain pipes, as extreme heat can soften them.",
+      "tips": [
+        "Baking soda and vinegar is the safest first-line treatment for slow drains before resorting to chemical cleaners"
+      ]
+    },
+    {
+      "question": "There is condensation forming on my air vent grilles. Is this a DIY repair or do I need a professional?",
+      "answer": "Yes, this is something you can fix yourself. Here is what to do.\n\nTools needed: hygrometer, dehumidifier, duct insulation wrap, and foil tape\n\n1. Identify the cause — condensation on vents means indoor humidity is too high relative to the cold air coming from the vent\n2. Check the humidity level in your home with a hygrometer — ideal is 30-50%\n3. If humidity is high, run a dehumidifier in the affected area or the whole house\n4. Check that the bathroom and kitchen exhaust fans are functioning and vented to the outside\n5. Next, inspect the ductwork in the attic for poor insulation — uninsulated ducts sweat in humid conditions\n6. Consider adding insulation wrap to exposed ductwork in unconditioned spaces like the attic\n\nBe safe: Persistent condensation on vents can lead to mold growth on the ceiling or wall around the vent. Address high humidity promptly to prevent mold.\n\nHelpful tips: Always vent bathroom exhaust fans to the outside, not into the attic — this is a major source of attic moisture problems.",
+      "equipment_problem": "Condensation forming on air vent grilles",
+      "tools_required": [
+        "hygrometer",
+        "dehumidifier",
+        "duct insulation wrap",
+        "foil tape"
+      ],
+      "steps": [
+        "Identify the cause — condensation on vents means indoor humidity is too high relative to the cold air coming from the vent",
+        "Check the humidity level in your home with a hygrometer — ideal is 30-50%",
+        "If humidity is high, run a dehumidifier in the affected area or the whole house",
+        "Check that the bathroom and kitchen exhaust fans are functioning and vented to the outside",
+        "Next, inspect the ductwork in the attic for poor insulation — uninsulated ducts sweat in humid conditions",
+        "Consider adding insulation wrap to exposed ductwork in unconditioned spaces like the attic"
+      ],
+      "safety_info": "Persistent condensation on vents can lead to mold growth on the ceiling or wall around the vent. Address high humidity promptly to prevent mold.",
+      "tips": [
+        "Always vent bathroom exhaust fans to the outside, not into the attic — this is a major source of attic moisture problems"
+      ]
+    }
+  ],
+  "bad": {
+    "schema": {
+      "steps": [
+        "Only one step"
+      ]
+    },
+    "d1_answer_completeness": {
+      "answer": "Replace the part and test it."
+    },
+    "d2_safety_specificity": {
+      "safety_info": "Please be careful and use caution at all times. Stay safe and remember: safety first, always."
+    },
+    "d3_tool_realism": {
+      "tools_required": [
+        "screwdriver",
+        "thermal imaging cameras"
+      ]
+    },
+    "d4_scope_appropriateness": {
+      "tips": [
+        "You can reroute the gas lines behind the wall yourself in an afternoon."
+      ]
+    },
+    "d5_context_clarity": {
+      "question": "How do I fix it?"
+    },
+    "d6_tip_usefulness": {
+      "tips": [
+        "Good luck, and take your time with this one!"
+      ]
+    }
+  }
+}

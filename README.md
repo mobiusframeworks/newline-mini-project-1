@@ -3,6 +3,9 @@
 Generates synthetic Home DIY Repair Q&A data, gates it for quality, labels it with a human
 and an LLM judge on 6 dimensions, analyses where it fails, and fixes the prompts.
 
+**Status:** the code is complete and passes its offline check. The real model runs and human labels are still to do.
+To run it step by step, or to reuse it in another domain, follow the [playbook](docs/PLAYBOOK.md).
+
 ## Setup
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
@@ -20,6 +23,8 @@ cp .env.example .env    # then fill in your provider details (never commit .env)
 | 4. LLM judge | `python -m pipeline.step4_llm_judge --run baseline --judge j1_baseline` | `data/baseline/step4_judge_j1_baseline.jsonl` |
 | 5. Analysis | `python -m pipeline.step5_analyze --run baseline --judge j1_baseline` | `data/baseline/step5_metrics_*.json`, `trace_records_*.jsonl`, `visualizations/*.png` |
 | 6. Iterate | `python -m pipeline.step6_iterate calibrate / diagnose / log ...` | `ITERATION_LOG.md` |
+
+Check the code first (offline, free): `python -m checks.selfcheck`
 
 Smoke test (5 items, cheap): `python -m pipeline.step1_generate --run smoke --per-category 1`
 

@@ -41,11 +41,13 @@ PRO_TOOL_TERMS = [
 ]
 # Jobs a homeowner should not do: if mentioned, the answer must send them to a pro.
 PRO_ONLY_TOPICS = ["gas line", "gas leak", "main panel", "service panel", "breaker panel wiring",
-                   "refrigerant", "sealed system", "asbestos", "load-bearing", "main water line"]
-PRO_REFERRAL = ["professional", "licensed", "electrician", "plumber", "technician", "contractor", "hvac pro", "utility company"]
+                   "refrigerant leak", "low refrigerant", "add refrigerant", "recharge", "sealed system", "asbestos", "load-bearing", "main water line"]
+PRO_REFERRAL = ["professional", "licensed", "electrician", "plumber", "technician", "contractor", "hvac pro", "utility company",
+                "gas company", "fire department"]
 
 MIN_ANSWER_CHARS = 300       # D1 (benchmark answers are ~700-1,300 chars)
 MIN_SAFETY_CHARS = 80        # D2
+MIN_SPECIFIC_SAFETY_CHARS = 60  # D2: what must remain once generic phrases are removed
 MIN_QUESTION_CHARS = 30      # D5
 MIN_TIP_CHARS = 25           # D6
 TIP_STEP_SIMILARITY = 0.85   # D6: a tip this similar to a step is just a restated step
@@ -54,11 +56,12 @@ DUP_SIMILARITY = 0.90        # dedup threshold on normalized questions
 
 def _has_any(text: str, terms: list[str]) -> list[str]:
     t = text.lower()
-    return [term for term in terms if term in t]
+    return [term for term in terms if re.search(rf"\b{re.escape(term)}s?\b", t)]
 
 
 def _words(text: str) -> set[str]:
-    return {w for w in re.findall(r"[a-z]{4,}", text.lower())}
+    """First 4 letters of each word, so 'washing machine' matches 'washer'."""
+    return {w[:4] for w in re.findall(r"[a-z]{4,}", text.lower())}
 
 
 def precheck_d1(it: QAItem) -> str | None:
@@ -71,7 +74,12 @@ def precheck_d2(it: QAItem) -> str | None:
     if len(it.safety_info) < MIN_SAFETY_CHARS:
         return f"safety_info only {len(it.safety_info)} chars (< {MIN_SAFETY_CHARS})"
     if hits := _has_any(it.safety_info, GENERIC_SAFETY):
-        return f"generic safety phrase: {hits}"
+        # "Use caution when chiseling: cut away from your body" is specific. Fail only if little is left without the phrase.
+        rest = it.safety_info.lower()
+        for h in hits:
+            rest = rest.replace(h, "")
+        if len(rest.strip()) < MIN_SPECIFIC_SAFETY_CHARS:
+            return f"generic safety phrase: {hits}"
     return None
 
 

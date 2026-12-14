@@ -11,6 +11,7 @@ Usage:
 
 import argparse
 import random
+import sys
 import time
 
 from pipeline import config
@@ -59,8 +60,8 @@ def generate_one(client, prompt_version: str, spec: dict) -> tuple[GeneratedQA, 
 
 def run(run_name: str, prompt_version: str, per_category: int, seed: int) -> None:
     out_path = config.DATA_DIR / run_name / "step1_generated.jsonl"
-    if out_path.exists():
-        out_path.unlink()  # a run is regenerated from scratch
+    if out_path.exists():  # labels point at these items by trace_id, so never replace them silently
+        sys.exit(f"{out_path} already exists. Use a new --run name, or delete data/{run_name}/ to start it over.")
     client = get_client(config.GENERATOR_MODEL)
     plan = build_plan(per_category, seed)
 
