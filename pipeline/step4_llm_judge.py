@@ -50,7 +50,7 @@ def judge_one(client, version: str, item: dict) -> tuple[JudgeOutput, str]:
         ],
         temperature=config.JUDGE_TEMPERATURE,
         max_retries=config.MAX_RETRIES,
-        max_tokens=1500,
+        max_tokens=4000,
     )
     return out, raw_text(completion)
 
