@@ -1,6 +1,7 @@
 """Small shared helpers: JSONL read/write, timestamps, the LLM client."""
 
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
@@ -49,6 +50,10 @@ def get_client(model: str) -> instructor.Instructor:
     """
     base_url = os.getenv("LLM_BASE_URL")
     if base_url:
+        if not os.getenv("LLM_API_KEY"):
+            sys.exit("LLM_API_KEY is empty. Add it to .env.")
+        if not model:
+            sys.exit("No model set. Run `python -m pipeline.list_models`, then fill GENERATOR_MODEL and JUDGE_MODEL in .env.")
         mode = instructor.Mode.JSON if os.getenv("INSTRUCTOR_MODE", "json") == "json" else instructor.Mode.TOOLS
         return instructor.from_openai(OpenAI(base_url=base_url, api_key=os.environ["LLM_API_KEY"]), mode=mode)
     return instructor.from_provider(model)

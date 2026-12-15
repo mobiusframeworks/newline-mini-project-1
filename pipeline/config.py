@@ -13,8 +13,10 @@ VIZ_DIR = ROOT / "visualizations"
 LOG_DIR = ROOT / "logs"
 
 # Any Instructor provider string works: "openai/gpt-4o-mini", "anthropic/claude-haiku-4-5", "groq/llama-3.3-70b-versatile" ...
-GENERATOR_MODEL = os.getenv("GENERATOR_MODEL", "openai/gpt-4o-mini")
-JUDGE_MODEL = os.getenv("JUDGE_MODEL", "openai/gpt-4o-mini")
+# With LLM_BASE_URL set there is no safe default, so a blank model stays blank and get_client() stops with a clear message.
+_DEFAULT_MODEL = "" if os.getenv("LLM_BASE_URL") else "openai/gpt-4o-mini"
+GENERATOR_MODEL = os.getenv("GENERATOR_MODEL") or _DEFAULT_MODEL
+JUDGE_MODEL = os.getenv("JUDGE_MODEL") or _DEFAULT_MODEL
 
 # The judge must run colder than the generator (spec requirement).
 GENERATOR_TEMPERATURE = 0.9
