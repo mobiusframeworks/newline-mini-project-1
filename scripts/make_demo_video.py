@@ -341,6 +341,8 @@ def main() -> None:
     for i, (slide, narr) in enumerate(zip(slides, NARRATION), start=1):
         png = OUT / f"slide{i}.png"
         slide.save(png)
+        if i == 1:
+            slide.save(OUT / "poster.png")
         mp3 = OUT / f"narr{i}.mp3"
         tts(narr, mp3)
         d = duration(mp3)

@@ -141,4 +141,6 @@ Smoke test (5 items, cheap): `python -m pipeline.step1_generate --run smoke --pe
 
 ## Demo video
 
-90-second narrated walkthrough: [`docs/demo/demo.mp4`](docs/demo/demo.mp4) (AI-narrated, 6 slides; rebuild with `python scripts/make_demo_video.py`). The talk track and 90-second script are in [`docs/PRESENTATION.md`](docs/PRESENTATION.md).
+[![Watch the 92-second demo video](docs/demo/poster.png)](docs/demo/demo.mp4)
+
+[`docs/demo/demo.mp4`](docs/demo/demo.mp4) — 92-second narrated walkthrough (6 slides, AI-narrated; rebuild with `python scripts/make_demo_video.py`). The talk track and script are in [`docs/PRESENTATION.md`](docs/PRESENTATION.md).
