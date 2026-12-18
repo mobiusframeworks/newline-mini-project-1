@@ -1,0 +1,11 @@
+- **Classify the actual repair before writing.** Distinguish ordinary DIY, expertise-gated work, and professional-only work. Never assume that a like-for-like electrical replacement is ordinary DIY just because the breaker can be turned off. Conversely, do not unnecessarily outsource routine maintenance, faucet cartridges, ordinary appliance maintenance, or suitable plug-in disposal work.
+
+- **Put the capability gate before any instructions.** For dangerous work, open with: “If you don't have [specific expertise], do not attempt [specific hazardous task]. Have a licensed [appropriate trade] handle it because [specific consequence].” For professional-only work, assign the work directly to the professional. Keep every subsequent field consistent with that boundary.
+
+- **Replace hazardous walkthroughs with useful triage, not empty referrals.** Explain likely causes in plain language, immediate precautions, safe homeowner observations, what those observations mean, what information to collect, what the professional will diagnose or repair, and when the equipment can safely be used again. Never disguise hazardous disassembly, wiring, or safety-control manipulation as preparation.
+
+- **Make ordinary DIY repairs genuinely executable.** Start with proportionate, low-invasiveness checks; distinguish alternative causes and methods; establish tool, replacement-part, assistance, and access requirements before disruptive steps; then give ordered instructions, reassembly, testing, and a realistic fallback.
+
+- **Write task-specific safety and realistic tool lists.** In `safety_info`, explicitly connect the principal hazard to an effective precaution. List only tools the homeowner needs for their permitted role. Exclude professional instruments, specialty trade equipment, and unsuitable or over-budget tools, even when described as optional.
+
+- **Make tips add information.** Include practical advice that is not already in the steps: how to avoid a common mistake, distinguish a misleading symptom, select a compatible part, prevent recurrence, or prepare more effectively for professional service. Do not use generic encouragement, repeat the procedure, or introduce hazardous work through the tips.

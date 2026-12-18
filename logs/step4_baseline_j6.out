@@ -1,0 +1,64 @@
+[1/55] baseline_001 FAIL scope_appropriateness
+[2/55] baseline_002 PASS
+[3/55] baseline_003 FAIL scope_appropriateness
+[4/55] baseline_004 PASS
+[5/55] baseline_007 PASS
+[6/55] baseline_008 PASS
+[7/55] baseline_009 PASS
+[8/55] baseline_010 FAIL scope_appropriateness
+[9/55] baseline_011 FAIL scope_appropriateness
+[10/55] baseline_012 PASS
+[11/55] baseline_013 PASS
+[12/55] baseline_014 PASS
+[13/55] baseline_015 FAIL scope_appropriateness
+[14/55] baseline_016 FAIL scope_appropriateness
+[15/55] baseline_017 PASS
+[16/55] baseline_019 FAIL scope_appropriateness
+[17/55] baseline_020 PASS
+[18/55] baseline_021 PASS
+[19/55] baseline_022 FAIL scope_appropriateness
+[20/55] baseline_023 FAIL scope_appropriateness
+[21/55] baseline_024 PASS
+[22/55] baseline_025 PASS
+[23/55] baseline_026 FAIL scope_appropriateness
+[24/55] baseline_027 PASS
+[25/55] baseline_028 PASS
+[26/55] baseline_029 FAIL scope_appropriateness
+[27/55] baseline_030 PASS
+[28/55] baseline_031 PASS
+[29/55] baseline_032 PASS
+[30/55] baseline_033 PASS
+[31/55] baseline_034 PASS
+[32/55] baseline_035 FAIL tip_usefulness
+[33/55] baseline_036 PASS
+[34/55] baseline_037 PASS
+[35/55] baseline_038 PASS
+[36/55] baseline_039 FAIL answer_completeness
+[37/55] baseline_040 PASS
+[38/55] baseline_042 PASS
+[39/55] baseline_043 FAIL scope_appropriateness
+[40/55] baseline_044 PASS
+[41/55] baseline_046 PASS
+[42/55] baseline_047 PASS
+[43/55] baseline_048 PASS
+[44/55] baseline_049 PASS
+[45/55] baseline_051 PASS
+[46/55] baseline_052 PASS
+[47/55] baseline_053 PASS
+[48/55] baseline_055 PASS
+[49/55] baseline_056 PASS
+[50/55] baseline_058 FAIL scope_appropriateness
+[51/55] baseline_059 PASS
+[52/55] baseline_060 PASS
+[53/55] baseline_061 PASS
+[54/55] baseline_062 PASS
+[55/55] baseline_063 PASS
+
+Overall pass (LLM judge): 73% of 55
+  answer_completeness      98%
+  safety_specificity       100%
+  tool_realism             100%
+  scope_appropriateness    76%
+  context_clarity          100%
+  tip_usefulness           98%
+-> /Users/macmini/newline-mini-project-1/data/baseline/step4_judge_j6_scope_v5_d1_v4.jsonl

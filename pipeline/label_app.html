@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Label — DIY Q&amp;A</title>
+<style>
+  :root { --bg:#f6f5f1; --card:#fff; --ink:#1d1d1b; --mute:#6b6a65; --line:#e3e1da;
+          --pass:#1f7a4d; --fail:#b3261e; --accent:#2f5bd3; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141413; --card:#1f1f1d; --ink:#ecebe6; --mute:#a3a29c; --line:#34332f;
+            --pass:#4fbf85; --fail:#f2766d; --accent:#8aa8ff; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.45 -apple-system, system-ui, sans-serif; }
+  header { position:sticky; top:0; z-index:2; background:var(--bg); padding:12px 16px 8px;
+           border-bottom:1px solid var(--line); }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .bar { height:6px; background:var(--line); border-radius:3px; margin-top:8px; overflow:hidden; }
+  .bar > i { display:block; height:100%; background:var(--accent); width:0; transition:width .3s; }
+  .mute { color:var(--mute); font-size:13px; }
+  main { padding:12px 16px 140px; max-width:720px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); margin:12px 0 4px; }
+  h2:first-child { margin-top:0; }
+  p, ol, ul { margin:0; } ol, ul { padding-left:20px; }
+  .q { font-weight:600; }
+  .dim { padding:12px 0; border-top:1px solid var(--line); }
+  .dim:first-of-type { border-top:0; }
+  .dim b { display:block; }
+  .rule { font-size:13px; color:var(--mute); margin:2px 0 8px; }
+  .yn { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .yn button { padding:12px; font-size:16px; font-weight:600; border-radius:10px;
+               border:2px solid var(--line); background:transparent; color:var(--ink); }
+  .yn button.on[data-v="1"] { border-color:var(--pass); background:var(--pass); color:#fff; }
+  .yn button.on[data-v="0"] { border-color:var(--fail); background:var(--fail); color:#fff; }
+  textarea { width:100%; min-height:60px; font:inherit; padding:10px; border-radius:10px;
+             border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+  footer { position:fixed; bottom:0; left:0; right:0; background:var(--bg); border-top:1px solid var(--line);
+           padding:10px 16px calc(10px + env(safe-area-inset-bottom)); display:flex; gap:8px; }
+  footer button { flex:1; padding:14px; font-size:16px; font-weight:600; border-radius:10px; border:0; }
+  #submit { background:var(--accent); color:#fff; flex:3; }
+  #submit:disabled { opacity:.4; }
+  #skip { background:var(--line); color:var(--ink); }
+  .toast { position:fixed; left:50%; top:70px; transform:translateX(-50%); background:var(--ink); color:var(--bg);
+           padding:8px 14px; border-radius:20px; font-weight:600; opacity:0; transition:opacity .2s; z-index:3; }
+  .toast.show { opacity:1; }
+  .center { text-align:center; padding:40px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><strong id="title">Labeling</strong><span id="score" class="mute"></span></div>
+  <div class="row mute"><span id="progress"></span><span id="meta"></span></div>
+  <div class="bar"><i id="fill"></i></div>
+</header>
+<main id="main"><p class="center mute">Loading…</p></main>
+<footer id="foot" hidden>
+  <button id="skip">Skip</button>
+  <button id="submit" disabled>Save</button>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let dims = [], item = null, labels = {}, skipped = [], shownAt = 0;
+// Session-only stats for the game layer; the dataset itself lives on the server.
+let points = +localStorage.getItem("lbl_points") || 0, streak = 0;
+
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1200); }
+
+function header(labeled, limit) {
+  $("progress").textContent = `${labeled} / ${limit} labeled`;
+  $("fill").style.width = Math.min(100, 100 * labeled / limit) + "%";
+  $("score").textContent = `${points} pts${streak > 1 ? ` · 🔥${streak}` : ""}`;
+}
+
+async function load() {
+  const r = await fetch("/api/rubric").then(r => r.json());
+  dims = r.dimensions; $("title").textContent = `Labeling · ${r.run}`;
+  next();
+}
+
+async function next() {
+  const d = await fetch("/api/next?skip=" + encodeURIComponent(skipped.join(","))).then(r => r.json());
+  header(d.labeled, d.limit);
+  item = d.item; labels = {};
+  if (!item) {
+    $("foot").hidden = true;
+    $("main").innerHTML = d.labeled >= d.limit
+      ? `<div class="center"><h1>Done 🎉</h1><p>${d.labeled} items labeled. Back on the Mac, run Step 5.</p></div>`
+      : `<div class="center"><p>No unskipped items left.</p><p><button onclick="skipped=[];next()">Show skipped again</button></p></div>`;
+    return;
+  }
+  $("meta").textContent = `${item.category.replace(/_/g," ")} · ${item.difficulty || ""}`;
+  const li = (xs) => xs.map(x => `<li>${esc(x)}</li>`).join("");
+  $("main").innerHTML = `
+    <div class="card">
+      <h2>Question</h2><p class="q">${esc(item.question)}</p>
+      <h2>Equipment problem</h2><p>${esc(item.equipment_problem)}</p>
+      <h2>Answer</h2>${item.answer.split("\n").filter(s => s.trim()).map(p => `<p>${esc(p)}</p>`).join("")}
+      <h2>Tools</h2><ul>${li(item.tools_required)}</ul>
+      <h2>Steps</h2><ol>${li(item.steps)}</ol>
+      <h2>Safety</h2><p>${esc(item.safety_info)}</p>
+      <h2>Tips</h2><ul>${li(item.tips)}</ul>
+    </div>
+    <div class="card">
+      ${dims.map(d => `<div class="dim" data-d="${d.id}">
+        <b>${d.code} ${esc(d.name)}</b><div class="rule">${esc(d.rule)}</div>
+        <div class="yn"><button data-v="1">Pass</button><button data-v="0">Fail</button></div></div>`).join("")}
+      <h2>Why (optional)</h2><textarea id="note" placeholder="What tipped it?"></textarea>
+    </div>`;
+  $("main").querySelectorAll(".dim").forEach(el => el.querySelectorAll("button").forEach(b =>
+    b.onclick = () => { labels[el.dataset.d] = +b.dataset.v;
+      el.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+      $("submit").disabled = Object.keys(labels).length < dims.length; }));
+  $("submit").disabled = true; $("foot").hidden = false;
+  shownAt = Date.now(); window.scrollTo(0, 0);
+}
+
+$("submit").onclick = async () => {
+  $("submit").disabled = true;
+  const res = await fetch("/api/label", { method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ trace_id:item.trace_id, labels, note:$("note").value }) });
+  const out = await res.json();
+  if (!res.ok) { toast(out.error || "save failed"); $("submit").disabled = false; return; }
+  const careful = Date.now() - shownAt > 20000;          // reward reading, not speed-tapping
+  const gained = 10 + (careful ? 5 : 0) + ($("note").value.trim() ? 3 : 0);
+  streak++; points += gained; localStorage.setItem("lbl_points", points);
+  toast(`+${gained} · ${out.overall_pass ? "PASS" : "FAIL"}`);
+  next();
+};
+$("skip").onclick = () => { skipped.push(item.trace_id); streak = 0; next(); };
+load();
+</script>
+</body>
+</html>

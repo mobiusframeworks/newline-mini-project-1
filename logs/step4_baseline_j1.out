@@ -1,0 +1,64 @@
+[1/55] baseline_001 PASS
+[2/55] baseline_002 PASS
+[3/55] baseline_003 FAIL tool_realism
+[4/55] baseline_004 PASS
+[5/55] baseline_007 PASS
+[6/55] baseline_008 PASS
+[7/55] baseline_009 PASS
+[8/55] baseline_010 PASS
+[9/55] baseline_011 PASS
+[10/55] baseline_012 PASS
+[11/55] baseline_013 PASS
+[12/55] baseline_014 PASS
+[13/55] baseline_015 PASS
+[14/55] baseline_016 PASS
+[15/55] baseline_017 PASS
+[16/55] baseline_019 PASS
+[17/55] baseline_020 FAIL safety_specificity
+[18/55] baseline_021 PASS
+[19/55] baseline_022 FAIL answer_completeness
+[20/55] baseline_023 PASS
+[21/55] baseline_024 FAIL safety_specificity
+[22/55] baseline_025 PASS
+[23/55] baseline_026 PASS
+[24/55] baseline_027 PASS
+[25/55] baseline_028 FAIL answer_completeness
+[26/55] baseline_029 PASS
+[27/55] baseline_030 PASS
+[28/55] baseline_031 PASS
+[29/55] baseline_032 PASS
+[30/55] baseline_033 PASS
+[31/55] baseline_034 PASS
+[32/55] baseline_035 PASS
+[33/55] baseline_036 PASS
+[34/55] baseline_037 PASS
+[35/55] baseline_038 PASS
+[36/55] baseline_039 PASS
+[37/55] baseline_040 PASS
+[38/55] baseline_042 PASS
+[39/55] baseline_043 FAIL answer_completeness,safety_specificity
+[40/55] baseline_044 PASS
+[41/55] baseline_046 PASS
+[42/55] baseline_047 ERROR
+[43/55] baseline_048 PASS
+[44/55] baseline_049 PASS
+[45/55] baseline_051 PASS
+[46/55] baseline_052 PASS
+[47/55] baseline_053 PASS
+[48/55] baseline_055 FAIL tip_usefulness
+[49/55] baseline_056 PASS
+[50/55] baseline_058 PASS
+[51/55] baseline_059 PASS
+[52/55] baseline_060 PASS
+[53/55] baseline_061 PASS
+[54/55] baseline_062 PASS
+[55/55] baseline_063 PASS
+
+Overall pass (LLM judge): 87% of 54
+  answer_completeness      94%
+  safety_specificity       94%
+  tool_realism             98%
+  scope_appropriateness    100%
+  context_clarity          100%
+  tip_usefulness           98%
+-> /Users/macmini/newline-mini-project-1/data/baseline/step4_judge_j1_baseline.jsonl

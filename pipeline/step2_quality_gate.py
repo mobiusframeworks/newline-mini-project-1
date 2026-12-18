@@ -70,8 +70,14 @@ def precheck_d1(it: QAItem) -> str | None:
 def precheck_d2(it: QAItem) -> str | None:
     if len(it.safety_info) < MIN_SAFETY_CHARS:
         return f"safety_info only {len(it.safety_info)} chars (< {MIN_SAFETY_CHARS})"
+    # A generic phrase inside otherwise specific safety text ("Turn off the breaker... use caution
+    # with the blade") is filler, not a failure. Drop only when the text is *mostly* filler:
+    # remove sentences that contain a generic phrase and require 80 chars of specific text to remain.
     if hits := _has_any(it.safety_info, GENERIC_SAFETY):
-        return f"generic safety phrase: {hits}"
+        sentences = re.split(r"(?<=[.!?])\s+", it.safety_info)
+        specific = " ".join(s for s in sentences if not _has_any(s, GENERIC_SAFETY))
+        if len(specific) < MIN_SAFETY_CHARS:
+            return f"generic safety phrase {hits}, only {len(specific)} chars of specific safety text"
     return None
 
 

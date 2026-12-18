@@ -1,0 +1,55 @@
+{
+  "run": "baseline",
+  "timestamp": "2026-12-07T23:39:22+00:00",
+  "generated": 63,
+  "schema_pass_rate": 1.0,
+  "passed_item_checks": 56,
+  "drops_per_check": {
+    "d6_tip_usefulness": 3,
+    "d1_answer_completeness": 2,
+    "generation": 1,
+    "d5_context_clarity": 1
+  },
+  "duplicates_removed": 1,
+  "duplicate_ids": [
+    "baseline_054"
+  ],
+  "cleared_gate": 55,
+  "gate_pass_rate": 0.873,
+  "category_distribution": {
+    "appliance_repair": {
+      "count": 11,
+      "share": 0.2,
+      "benchmark_share": 0.1962,
+      "pass": true
+    },
+    "plumbing_repair": {
+      "count": 11,
+      "share": 0.2,
+      "benchmark_share": 0.201,
+      "pass": true
+    },
+    "electrical_repair": {
+      "count": 10,
+      "share": 0.182,
+      "benchmark_share": 0.1985,
+      "pass": true
+    },
+    "hvac_maintenance": {
+      "count": 12,
+      "share": 0.218,
+      "benchmark_share": 0.2035,
+      "pass": true
+    },
+    "general_home_repair": {
+      "count": 11,
+      "share": 0.2,
+      "benchmark_share": 0.2008,
+      "pass": true
+    }
+  },
+  "min_category_share": 0.18,
+  "distribution_pass": true,
+  "at_least_50_items": true,
+  "batch_verdict": "PASS"
+}

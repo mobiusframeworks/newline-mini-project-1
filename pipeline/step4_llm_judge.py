@@ -50,20 +50,28 @@ def judge_one(client, version: str, item: dict) -> tuple[JudgeOutput, str]:
         ],
         temperature=config.JUDGE_TEMPERATURE,
         max_retries=config.MAX_RETRIES,
-        max_tokens=1500,
+        max_tokens=8000,  # reasoning model: 1500 truncated 26/55, 4000 still truncated 3/55
     )
     return out, raw_text(completion)
 
 
-def run(run_name: str, version: str) -> None:
+def run(run_name: str, version: str, retry_errors: bool = False) -> None:
     run_dir = config.DATA_DIR / run_name
     items = read_jsonl(run_dir / "step2_passed.jsonl")
     if not items:
         sys.exit(f"No gated items in {run_dir}. Run Step 2 first.")
     client = get_client(config.JUDGE_MODEL)
 
+    # --retry-errors: keep existing successful judgments, re-call the judge only for failed ones.
+    prev_path = run_dir / f"step4_judge_{version}.jsonl"
+    prev_ok = {r["trace_id"]: r for r in read_jsonl(prev_path) if r.get("status") == "ok"} \
+        if retry_errors and prev_path.exists() else {}
+
     rows = []
     for n, rec in enumerate(items, start=1):
+        if rec["trace_id"] in prev_ok:
+            rows.append(prev_ok[rec["trace_id"]])
+            continue
         base = {"trace_id": rec["trace_id"], "category": rec["category"],
                 "judge_prompt_version": version, "model": config.JUDGE_MODEL,
                 "temperature": config.JUDGE_TEMPERATURE}
@@ -98,5 +106,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--run", required=True)
     p.add_argument("--judge", default="j1_baseline", choices=list(JUDGE_PROMPTS))
+    p.add_argument("--retry-errors", action="store_true", help="re-judge only items whose last judgment errored")
     a = p.parse_args()
-    run(a.run, a.judge)
+    run(a.run, a.judge, a.retry_errors)

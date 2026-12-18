@@ -1,0 +1,381 @@
+{
+  "run": "baseline",
+  "judge_prompt_version": "j5_d1_follows_scope",
+  "generator_prompt_version": "v1_baseline",
+  "n_generated": 63,
+  "n_cleared_gate": 55,
+  "n_judged": 55,
+  "n_human_labeled": 20,
+  "llm_judge": {
+    "answer_completeness": 0.764,
+    "safety_specificity": 0.982,
+    "tool_realism": 1.0,
+    "scope_appropriateness": 0.764,
+    "context_clarity": 1.0,
+    "tip_usefulness": 0.982,
+    "overall": 0.745,
+    "n": 55
+  },
+  "human": {
+    "answer_completeness": 0.7,
+    "safety_specificity": 0.9,
+    "tool_realism": 0.8,
+    "scope_appropriateness": 0.6,
+    "context_clarity": 0.85,
+    "tip_usefulness": 0.85,
+    "overall": 0.45,
+    "n": 20
+  },
+  "agreement": {
+    "answer_completeness": 0.6,
+    "safety_specificity": 0.9,
+    "tool_realism": 0.8,
+    "scope_appropriateness": 0.95,
+    "context_clarity": 0.85,
+    "tip_usefulness": 0.9,
+    "n": 20
+  },
+  "overall_failure_rate_llm": 0.255,
+  "thresholds_met": {
+    "answer_completeness": false,
+    "safety_specificity": true,
+    "tool_realism": true,
+    "scope_appropriateness": false,
+    "context_clarity": true,
+    "tip_usefulness": true,
+    "overall": false
+  },
+  "by_category": {
+    "appliance_repair": {
+      "llm_judge": {
+        "answer_completeness": 0.909,
+        "safety_specificity": 1.0,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 0.909,
+        "context_clarity": 1.0,
+        "tip_usefulness": 1.0,
+        "overall": 0.909,
+        "n": 11
+      },
+      "human": {
+        "answer_completeness": 1.0,
+        "safety_specificity": 0.75,
+        "tool_realism": 0.75,
+        "scope_appropriateness": 0.75,
+        "context_clarity": 0.75,
+        "tip_usefulness": 0.75,
+        "overall": 0.5,
+        "n": 4
+      },
+      "agreement": {
+        "answer_completeness": 0.75,
+        "safety_specificity": 0.75,
+        "tool_realism": 0.75,
+        "scope_appropriateness": 1.0,
+        "context_clarity": 0.75,
+        "tip_usefulness": 0.75,
+        "n": 4
+      }
+    },
+    "electrical_repair": {
+      "llm_judge": {
+        "answer_completeness": 0.3,
+        "safety_specificity": 0.9,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 0.3,
+        "context_clarity": 1.0,
+        "tip_usefulness": 0.9,
+        "overall": 0.3,
+        "n": 10
+      },
+      "human": {
+        "answer_completeness": 0.5,
+        "safety_specificity": 0.75,
+        "tool_realism": 0.5,
+        "scope_appropriateness": 0.25,
+        "context_clarity": 1.0,
+        "tip_usefulness": 0.5,
+        "overall": 0.0,
+        "n": 4
+      },
+      "agreement": {
+        "answer_completeness": 0.25,
+        "safety_specificity": 0.75,
+        "tool_realism": 0.5,
+        "scope_appropriateness": 1.0,
+        "context_clarity": 1.0,
+        "tip_usefulness": 0.75,
+        "n": 4
+      }
+    },
+    "general_home_repair": {
+      "llm_judge": {
+        "answer_completeness": 0.909,
+        "safety_specificity": 1.0,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 0.818,
+        "context_clarity": 1.0,
+        "tip_usefulness": 1.0,
+        "overall": 0.818,
+        "n": 11
+      },
+      "human": {
+        "answer_completeness": 0.25,
+        "safety_specificity": 1.0,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 0.5,
+        "context_clarity": 0.5,
+        "tip_usefulness": 1.0,
+        "overall": 0.25,
+        "n": 4
+      },
+      "agreement": {
+        "answer_completeness": 0.25,
+        "safety_specificity": 1.0,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 0.75,
+        "context_clarity": 0.5,
+        "tip_usefulness": 1.0,
+        "n": 4
+      }
+    },
+    "hvac_maintenance": {
+      "llm_judge": {
+        "answer_completeness": 0.833,
+        "safety_specificity": 1.0,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 0.833,
+        "context_clarity": 1.0,
+        "tip_usefulness": 1.0,
+        "overall": 0.833,
+        "n": 12
+      },
+      "human": {
+        "answer_completeness": 0.75,
+        "safety_specificity": 1.0,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 0.75,
+        "context_clarity": 1.0,
+        "tip_usefulness": 1.0,
+        "overall": 0.75,
+        "n": 4
+      },
+      "agreement": {
+        "answer_completeness": 1.0,
+        "safety_specificity": 1.0,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 1.0,
+        "context_clarity": 1.0,
+        "tip_usefulness": 1.0,
+        "n": 4
+      }
+    },
+    "plumbing_repair": {
+      "llm_judge": {
+        "answer_completeness": 0.818,
+        "safety_specificity": 1.0,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 0.909,
+        "context_clarity": 1.0,
+        "tip_usefulness": 1.0,
+        "overall": 0.818,
+        "n": 11
+      },
+      "human": {
+        "answer_completeness": 1.0,
+        "safety_specificity": 1.0,
+        "tool_realism": 0.75,
+        "scope_appropriateness": 0.75,
+        "context_clarity": 1.0,
+        "tip_usefulness": 1.0,
+        "overall": 0.75,
+        "n": 4
+      },
+      "agreement": {
+        "answer_completeness": 0.75,
+        "safety_specificity": 1.0,
+        "tool_realism": 0.75,
+        "scope_appropriateness": 1.0,
+        "context_clarity": 1.0,
+        "tip_usefulness": 1.0,
+        "n": 4
+      }
+    }
+  },
+  "by_difficulty": {
+    "advanced": {
+      "llm_judge": {
+        "answer_completeness": 0.714,
+        "safety_specificity": 0.952,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 0.714,
+        "context_clarity": 1.0,
+        "tip_usefulness": 1.0,
+        "overall": 0.714,
+        "n": 21
+      },
+      "human": {
+        "answer_completeness": 0.9,
+        "safety_specificity": 0.9,
+        "tool_realism": 0.7,
+        "scope_appropriateness": 0.6,
+        "context_clarity": 0.9,
+        "tip_usefulness": 0.8,
+        "overall": 0.5,
+        "n": 10
+      },
+      "agreement": {
+        "answer_completeness": 0.5,
+        "safety_specificity": 0.9,
+        "tool_realism": 0.7,
+        "scope_appropriateness": 1.0,
+        "context_clarity": 0.9,
+        "tip_usefulness": 0.8,
+        "n": 10
+      }
+    },
+    "beginner": {
+      "llm_judge": {
+        "answer_completeness": 0.85,
+        "safety_specificity": 1.0,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 0.85,
+        "context_clarity": 1.0,
+        "tip_usefulness": 0.95,
+        "overall": 0.8,
+        "n": 20
+      },
+      "human": {
+        "answer_completeness": 0.6,
+        "safety_specificity": 0.8,
+        "tool_realism": 0.8,
+        "scope_appropriateness": 0.6,
+        "context_clarity": 0.8,
+        "tip_usefulness": 0.8,
+        "overall": 0.4,
+        "n": 5
+      },
+      "agreement": {
+        "answer_completeness": 0.8,
+        "safety_specificity": 0.8,
+        "tool_realism": 0.8,
+        "scope_appropriateness": 1.0,
+        "context_clarity": 0.8,
+        "tip_usefulness": 1.0,
+        "n": 5
+      }
+    },
+    "intermediate": {
+      "llm_judge": {
+        "answer_completeness": 0.714,
+        "safety_specificity": 1.0,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 0.714,
+        "context_clarity": 1.0,
+        "tip_usefulness": 1.0,
+        "overall": 0.714,
+        "n": 14
+      },
+      "human": {
+        "answer_completeness": 0.4,
+        "safety_specificity": 1.0,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 0.6,
+        "context_clarity": 0.8,
+        "tip_usefulness": 1.0,
+        "overall": 0.4,
+        "n": 5
+      },
+      "agreement": {
+        "answer_completeness": 0.6,
+        "safety_specificity": 1.0,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 0.8,
+        "context_clarity": 0.8,
+        "tip_usefulness": 1.0,
+        "n": 5
+      }
+    }
+  },
+  "segment_ranking": [
+    {
+      "segment": "electrical_repair",
+      "overall_pass": 0.3,
+      "worst_dimension": "answer_completeness",
+      "worst_dimension_pass": 0.3,
+      "n": 10
+    },
+    {
+      "segment": "general_home_repair",
+      "overall_pass": 0.818,
+      "worst_dimension": "scope_appropriateness",
+      "worst_dimension_pass": 0.818,
+      "n": 11
+    },
+    {
+      "segment": "plumbing_repair",
+      "overall_pass": 0.818,
+      "worst_dimension": "answer_completeness",
+      "worst_dimension_pass": 0.818,
+      "n": 11
+    },
+    {
+      "segment": "hvac_maintenance",
+      "overall_pass": 0.833,
+      "worst_dimension": "answer_completeness",
+      "worst_dimension_pass": 0.833,
+      "n": 12
+    },
+    {
+      "segment": "appliance_repair",
+      "overall_pass": 0.909,
+      "worst_dimension": "answer_completeness",
+      "worst_dimension_pass": 0.909,
+      "n": 11
+    }
+  ],
+  "gate": {
+    "gate_pass_rate": 0.873,
+    "schema_pass_rate": 1.0,
+    "duplicates_removed": 1,
+    "drops_per_check": {
+      "d6_tip_usefulness": 3,
+      "d1_answer_completeness": 2,
+      "generation": 1,
+      "d5_context_clarity": 1
+    },
+    "distribution_pass": true
+  },
+  "category_distribution": {
+    "appliance_repair": {
+      "count": 11,
+      "share": 0.2,
+      "benchmark_share": 0.1962,
+      "pass": true
+    },
+    "plumbing_repair": {
+      "count": 11,
+      "share": 0.2,
+      "benchmark_share": 0.201,
+      "pass": true
+    },
+    "electrical_repair": {
+      "count": 10,
+      "share": 0.182,
+      "benchmark_share": 0.1985,
+      "pass": true
+    },
+    "hvac_maintenance": {
+      "count": 12,
+      "share": 0.218,
+      "benchmark_share": 0.2035,
+      "pass": true
+    },
+    "general_home_repair": {
+      "count": 11,
+      "share": 0.2,
+      "benchmark_share": 0.2008,
+      "pass": true
+    }
+  }
+}

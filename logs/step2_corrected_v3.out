@@ -1,0 +1,8 @@
+Generated: 60 | schema pass: 100% | cleared gate: 59 (98%) | duplicates removed: 0
+Drops per check: {'d4_scope_appropriateness': 1}
+  appliance_repair        11   18.6%  ok
+  plumbing_repair         12   20.3%  ok
+  electrical_repair       12   20.3%  ok
+  hvac_maintenance        12   20.3%  ok
+  general_home_repair     12   20.3%  ok
+Batch verdict: PASS

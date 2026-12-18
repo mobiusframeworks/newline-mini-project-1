@@ -1,0 +1,18 @@
+{
+  "dataset": "dipenbhuva/home-diy-repair-qa",
+  "column": "category",
+  "counts": {
+    "hvac_maintenance": 814,
+    "plumbing_repair": 804,
+    "general_home_repair": 803,
+    "electrical_repair": 794,
+    "appliance_repair": 785
+  },
+  "shares": {
+    "hvac_maintenance": 0.2035,
+    "plumbing_repair": 0.201,
+    "general_home_repair": 0.2008,
+    "electrical_repair": 0.1985,
+    "appliance_repair": 0.1962
+  }
+}

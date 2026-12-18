@@ -1,0 +1,9 @@
+Generated: 60 | schema pass: 100% | cleared gate: 49 (82%) | duplicates removed: 0
+Drops per check: {'generation': 8, 'd4_scope_appropriateness': 2, 'd6_tip_usefulness': 1}
+  appliance_repair         9   18.4%  ok
+  plumbing_repair         12   24.5%  ok
+  electrical_repair        9   18.4%  ok
+  hvac_maintenance        10   20.4%  ok
+  general_home_repair      9   18.4%  ok
+Batch verdict: REGENERATE
+-> Improve the generator prompt (or switch model), or raise --per-category, then re-run Step 1.

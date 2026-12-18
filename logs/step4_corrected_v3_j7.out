@@ -1,0 +1,68 @@
+[1/59] corrected_v3_001 PASS
+[2/59] corrected_v3_002 PASS
+[3/59] corrected_v3_003 PASS
+[4/59] corrected_v3_004 PASS
+[5/59] corrected_v3_005 PASS
+[6/59] corrected_v3_006 PASS
+[7/59] corrected_v3_007 PASS
+[8/59] corrected_v3_008 PASS
+[9/59] corrected_v3_009 PASS
+[10/59] corrected_v3_010 PASS
+[11/59] corrected_v3_011 PASS
+[12/59] corrected_v3_012 PASS
+[13/59] corrected_v3_013 PASS
+[14/59] corrected_v3_014 PASS
+[15/59] corrected_v3_015 PASS
+[16/59] corrected_v3_016 PASS
+[17/59] corrected_v3_017 PASS
+[18/59] corrected_v3_018 PASS
+[19/59] corrected_v3_019 FAIL scope_appropriateness
+[20/59] corrected_v3_020 PASS
+[21/59] corrected_v3_021 PASS
+[22/59] corrected_v3_022 PASS
+[23/59] corrected_v3_023 PASS
+[24/59] corrected_v3_024 PASS
+[25/59] corrected_v3_025 PASS
+[26/59] corrected_v3_026 FAIL scope_appropriateness
+[27/59] corrected_v3_027 PASS
+[28/59] corrected_v3_028 PASS
+[29/59] corrected_v3_029 FAIL scope_appropriateness
+[30/59] corrected_v3_030 PASS
+[31/59] corrected_v3_031 PASS
+[32/59] corrected_v3_032 PASS
+[33/59] corrected_v3_033 PASS
+[34/59] corrected_v3_034 PASS
+[35/59] corrected_v3_035 PASS
+[36/59] corrected_v3_036 PASS
+[37/59] corrected_v3_037 PASS
+[38/59] corrected_v3_038 PASS
+[39/59] corrected_v3_039 PASS
+[40/59] corrected_v3_040 PASS
+[41/59] corrected_v3_041 PASS
+[42/59] corrected_v3_042 PASS
+[43/59] corrected_v3_043 PASS
+[44/59] corrected_v3_044 PASS
+[45/59] corrected_v3_045 PASS
+[46/59] corrected_v3_046 PASS
+[47/59] corrected_v3_047 PASS
+[48/59] corrected_v3_048 PASS
+[49/59] corrected_v3_049 PASS
+[50/59] corrected_v3_050 PASS
+[51/59] corrected_v3_052 PASS
+[52/59] corrected_v3_053 PASS
+[53/59] corrected_v3_054 PASS
+[54/59] corrected_v3_055 PASS
+[55/59] corrected_v3_056 PASS
+[56/59] corrected_v3_057 PASS
+[57/59] corrected_v3_058 PASS
+[58/59] corrected_v3_059 PASS
+[59/59] corrected_v3_060 PASS
+
+Overall pass (LLM judge): 95% of 59
+  answer_completeness      100%
+  safety_specificity       100%
+  tool_realism             100%
+  scope_appropriateness    95%
+  context_clarity          100%
+  tip_usefulness           100%
+-> /Users/macmini/newline-mini-project-1/data/corrected_v3/step4_judge_j7_d1_examples.jsonl

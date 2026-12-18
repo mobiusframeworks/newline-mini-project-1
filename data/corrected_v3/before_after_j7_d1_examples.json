@@ -1,0 +1,40 @@
+{
+  "baseline_run": "baseline",
+  "corrected_run": "corrected_v3",
+  "judge": "j7_d1_examples",
+  "baseline_failure_rate_llm": 0.345,
+  "corrected_failure_rate_llm": 0.051,
+  "improvement_llm": 0.852,
+  "baseline_failure_rate_human": 0.55,
+  "corrected_failure_rate_human": 0.050000000000000044,
+  "improvement_human": 0.909,
+  "baseline_failure_at_least_15pct": true,
+  "passes_80pct_reduction": true,
+  "corrected_overall_pass_at_least_80pct": true,
+  "per_dimension": {
+    "answer_completeness": {
+      "baseline": 0.909,
+      "corrected": 1.0
+    },
+    "safety_specificity": {
+      "baseline": 0.945,
+      "corrected": 1.0
+    },
+    "tool_realism": {
+      "baseline": 1.0,
+      "corrected": 1.0
+    },
+    "scope_appropriateness": {
+      "baseline": 0.764,
+      "corrected": 0.949
+    },
+    "context_clarity": {
+      "baseline": 1.0,
+      "corrected": 1.0
+    },
+    "tip_usefulness": {
+      "baseline": 0.982,
+      "corrected": 1.0
+    }
+  }
+}
