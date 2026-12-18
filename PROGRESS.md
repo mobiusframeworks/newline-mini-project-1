@@ -23,7 +23,7 @@ Where the project stands against every requirement, plus the guardrails we follo
 | 10 | Per-item trace records | ✅ | `data/<run>/trace_records_<judge>.jsonl` |
 | 11 | Charts: distribution, heatmap, per-dimension, agreement, before/after | ✅ incl. corrected_v3 + before/after | `visualizations/` |
 | 12 | `ITERATION_LOG.md`, one entry per prompt change | ✅ **10 entries** | `ITERATION_LOG.md` |
-| 13 | Demo video | ⬜ to record (script in `docs/PRESENTATION.md`) | — |
+| 13 | Demo video | ✅ 92 s narrated walkthrough (6 slides, AI voice) | `docs/demo/demo.mp4` · `scripts/make_demo_video.py` |
 
 ## Where we are
 
@@ -38,7 +38,7 @@ Where the project stands against every requirement, plus the guardrails we follo
 | 6A Judge calibration | ✅ `j7_d1_examples` (it. 7): baseline agreement D1 80, D2 90, D3 80, D4 95, D5 85, D6 85. 7 judge versions, all logged |
 | 6B Generator fix (corrected_v2) | ✅ `v2_scope_deferral` (it. 8–9): D4 → 100%, improvement 0.751 (< 0.80) |
 | 6B Generator fix (corrected_v3) | ✅ `v3_fewshot` (it. 10): failure 34.5% → **5.1%**, improvement **0.852**, overall pass 94.9%, agreement min 90%. All headline criteria met; D4 per-dim target one item short (94.9% vs 95%) |
-| Presentation prep | ✅ README results, `docs/PRESENTATION.md`, `docs/EXPLORATION.md` |
+| Presentation prep | ✅ README results, `docs/PRESENTATION.md`, `docs/EXPLORATION.md`, `docs/demo/demo.mp4` |
 
 ## Final numbers (corrected_v3 × j7_d1_examples)
 

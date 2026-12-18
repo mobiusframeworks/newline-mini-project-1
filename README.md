@@ -139,5 +139,6 @@ Smoke test (5 items, cheap): `python -m pipeline.step1_generate --run smoke --pe
 - **Exploration only, not in the reported metrics**: a teacher-model experiment
   (`gpt-6.3-astra` writing a judge standard from 41 labels) — see [`docs/EXPLORATION.md`](docs/EXPLORATION.md).
 
-## Professor brief / demo
-- One-page talk track and a 90-second demo script: [`docs/PRESENTATION.md`](docs/PRESENTATION.md).
+## Demo video
+
+90-second narrated walkthrough: [`docs/demo/demo.mp4`](docs/demo/demo.mp4) (AI-narrated, 6 slides; rebuild with `python scripts/make_demo_video.py`). The talk track and 90-second script are in [`docs/PRESENTATION.md`](docs/PRESENTATION.md).

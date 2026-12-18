@@ -1,5 +1,7 @@
 # MP1 — professor briefing & demo script
 
+**Video:** [`demo/demo.mp4`](demo/demo.mp4) — 92 s, 6 slides, AI-narrated (edge-tts `en-US-BrianNeural`). Rebuild: `python scripts/make_demo_video.py`.
+
 ## One-liner
 
 I built a synthetic-data pipeline that generates home-DIY repair Q&A, filters it with a Pydantic
